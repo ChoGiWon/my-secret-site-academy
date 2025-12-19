@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBS아카데미 뷰티스쿨 보령캠퍼스</title>
+    <style>
+        /* 1. 기본 스타일 및 상단바 (이전 단계 유지) */
+        body, html { margin: 0; padding: 0; width: 100%; font-family: 'Malgun Gothic', sans-serif; }
+        .header-container {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: #fff; border-bottom: 1px solid #eee;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .header-left-group { display: flex; align-items: center; text-decoration: none; color: inherit; }
+        .logo-img { width: 40px; margin-right: 15px; }
+        .text-title { font-size: 20px; font-weight: bold; }
+        .text-subtitle { font-size: 14px; color: #ff4d8d; margin-left: 8px; }
+
+        /* 2. 메인 비주얼 영역 (영상 배경) */
+        .main-visual {
+            position: relative; width: 100%; height: 80vh; /* 화면 높이의 80% 사용 */
+            overflow: hidden; background: #000;
+        }
+        .video-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: 1; opacity: 0.8;
+        }
+
+        /* 3. 텍스트 박스 및 애니메이션 (image_f44607 구조 모방) */
+        .visual_textbox {
+            position: absolute; top: 30%; left: 10%; z-index: 10; color: #fff;
+        }
+        .visual_text {
+            font-size: 24px; margin-bottom: 10px; opacity: 0; 
+            transform: translateY(20px); transition: all 0.8s ease-out;
+        }
+        .visual_text_b {
+            font-size: 48px; font-weight: bold; opacity: 0;
+            transform: translateY(20px); transition: all 0.8s ease-out;
+        }
+
+        /* 글자가 나타나는 효과 클래스 */
+        .show_text { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <header class="header-container">
+        <a href="index.html" class="header-left-group">
+            <img src="https://via.placeholder.com/40" class="logo-img" alt="로고">
+            <div class="header-text">
+                <span class="text-title">SBS아카데미뷰티스쿨</span>
+                <span class="text-subtitle">보령캠퍼스</span>
+            </div>
+        </a>
+        <div class="header-right"><img src="https://via.placeholder.com/25" alt="위치"></div>
+    </header>
+
+    <section class="main-visual">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+
+        <div class="visual_textbox">
+            <p class="visual_text" id="t1">SBS아카데미뷰티스쿨,</p>
+            <p class="visual_text" id="t2">글로벌 뷰티 리더들의</p>
+            <p class="visual_text_b" id="t3">설레는 미래</p>
+        </div>
+    </section>
+
+    <script>
+        /* [JS] 순차적 등장 효과 (딜레이 적용) */
+        window.onload = function() {
+            setTimeout(() => document.getElementById('t1').classList.add('show_text'), 500);
+            setTimeout(() => document.getElementById('t2').classList.add('show_text'), 1200);
+            setTimeout(() => document.getElementById('t3').classList.add('show_text'), 1900);
+        };
+    </script>
+</body>
+</html>

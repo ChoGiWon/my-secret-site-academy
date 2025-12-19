@@ -70,12 +70,26 @@
     </section>
 
     <script>
-        /* [JS] 순차적 등장 효과 (딜레이 적용) */
+    // 1. 페이지 접속 시 비밀번호를 먼저 물어봅니다.
+    const accessPassword = prompt("비밀번호를 입력하세요 (설정값: 1234)");
+
+    if (accessPassword === "1234") {
+        // 2. 비밀번호가 맞을 때만 내용을 보여주고 애니메이션을 실행합니다.
         window.onload = function() {
+            // 이전에 만든 텍스트 등장 효과
             setTimeout(() => document.getElementById('t1').classList.add('show_text'), 500);
             setTimeout(() => document.getElementById('t2').classList.add('show_text'), 1200);
             setTimeout(() => document.getElementById('t3').classList.add('show_text'), 1900);
         };
-    </script>
+    } else {
+        // 3. 비밀번호가 틀리면 경고를 띄우고 화면을 차단합니다.
+        alert("비밀번호가 틀렸습니다. 접근 권한이 없습니다.");
+        document.body.innerHTML = `
+            <div style="background:#000; color:#fff; height:100vh; display:flex; 
+                        justify-content:center; align-items:center; font-size:24px; font-family:sans-serif;">
+                접근 권한이 없습니다. 관리자에게 문의하세요.
+            </div>`;
+    }
+</script>
 </body>
 </html>
